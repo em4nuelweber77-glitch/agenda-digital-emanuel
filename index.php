@@ -10,77 +10,85 @@ if (!isset($_SESSION['usuario_id'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Aplicativo</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Agenda Digital - Quasar</title>
+
+    <!-- Quasar v1 CSS e Fontes -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons" rel="stylesheet" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/quasar@1.22.10/dist/quasar.min.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-    <div class="dashboard">
-        <aside>
-            <h2>🚀 Minha Agenda</h2>
-            <nav>
-                <a onclick="mostrarTela('inicio')">🏠 Início</a>
-                <a onclick="mostrarTela('tarefas')">📋 Tarefas</a>
-                <a onclick="mostrarTela('config')">⚙ Configuração</a>
-                <a href="php/logout.php" style="color: #ff4d4d;">🚪 Sair (<?= $_SESSION['usuario_nome'] ?>)</a>
-            </nav>
-        </aside>
 
-        <section class="conteudo">
-            <!-- Tela Inicial -->
-            <div id="inicio" class="tela ativa">
-                <div class="inicio-card">
-                    <div class="texto-inicio">
-                        <h1>🚀 Minha Agenda Digital</h1>
-                        <h2>Organize suas tarefas de forma inteligente</h2>
-                        <p>
-                            Este aplicativo foi desenvolvido utilizando HTML, CSS e JavaScript.
-                            O objetivo é criar uma ferramenta simples para cadastrar, acompanhar e organizar tarefas do dia a dia.
-                        </p>
-                        <ul>
-                            <li>✔ Cadastro de tarefas</li>
-                            <li>✔ Interface Dashboard</li>
-                            <li>✔ Tema claro e escuro</li>
-                            <li>✔ Armazenamento no navegador</li>
-                        </ul>
-                        <a href="https://developer.mozilla.org/pt-BR/" target="_blank">
-                            🌐 Aprender mais sobre desenvolvimento Web
-                        </a>
+    <div id="q-app">
+        <q-layout view="lHh Lpr lFf" class="bg-grey-2">
+            
+            <!-- Barra Superior -->
+            <q-header elevated class="bg-primary text-white">
+                <q-toolbar>
+                    <q-btn flat dense round icon="menu" @click="leftDrawerOpen = !leftDrawerOpen"></q-btn>
+                    <q-toolbar-title>
+                        📌 Minha Agenda Digital
+                    </q-toolbar-title>
+                    <div>Usuário: <strong><?= $_SESSION['usuario_nome'] ?></strong></div>
+                </q-toolbar>
+            </q-header>
+
+            <!-- Menu Lateral (Drawer) -->
+            <q-drawer v-model="leftDrawerOpen" show-if-above bordered content-class="bg-grey-1">
+                <q-list>
+                    <q-item-label header class="text-grey-8">Navegação</q-item-label>
+                    
+                    <q-item clickable v-ripple @click="tela = 'inicio'">
+                        <q-item-section avatar><q-icon name="home" /></q-item-section>
+                        <q-item-section>Início</q-item-section>
+                    </q-item>
+
+                    <q-item clickable v-ripple @click="tela = 'tarefas'">
+                        <q-item-section avatar><q-icon name="list" /></q-item-section>
+                        <q-item-section>Tarefas</q-item-section>
+                    </q-item>
+
+                    <q-item clickable v-ripple tag="a" href="php/logout.php" class="text-red">
+                        <q-item-section avatar><q-icon name="exit_to_app" color="red" /></q-item-section>
+                        <q-item-section>Sair</q-item-section>
+                    </q-item>
+                </q-list>
+            </q-drawer>
+
+            <!-- Conteúdo Principal -->
+            <q-page-container>
+                <q-page class="q-pa-md">
+                    <q-card v-if="tela === 'inicio'" class="my-card">
+                        <q-card-section class="bg-primary text-white">
+                            <div class="text-h6">Bem-vindo à sua Agenda</div>
+                        </q-card-section>
+                        <q-card-section>
+                            Organize suas tarefas cotidianas de forma simples e moderna.
+                        </q-card-section>
+                    </q-card>
+
+                    <div v-if="tela === 'tarefas'">
+                        <h5>Suas Tarefas</h5>
+                        <!-- As tarefas do PHP podem ser renderizadas aqui -->
                     </div>
-                    <br>
-                    <div class="imagem-inicio">
-                        <img src="jpg/programacao.png" alt="Programação Web" class="imagem-centro">
-                    </div>
-                </div>
-            </div>
+                </q-page-container>
 
-            <!-- Tela Tarefas -->
-            <div id="tarefas" class="tela">
-                <h1>📋 Minhas tarefas</h1>
-                <form action="php/salvar.php" method="POST">
-                    <input type="text" name="tarefa" placeholder="Digite uma tarefa..." required autocomplete="off">
-                    <button type="submit">🚀 Adicionar tarefa</button>
-                </form>
-
-                <ul id="listaTarefas"></ul>
-                <p id="contador">Total de tarefas: 0</p>
-            </div>
-
-            <!-- Tela Configuração -->
-            <div id="config" class="tela">
-                <h1>⚙ Configuração</h1>
-                <label for="tema">Tema:</label>
-                <select id="tema" onchange="alterarTema()">
-                    <option value="claro">☀️ Claro</option>
-                    <option value="escuro">🌙 Escuro</option>
-                </select>
-            </div>
-        </section>
+        </q-layout>
     </div>
 
-    <footer>
-    Desenvolvido por Emanuel
-</footer>
+    <!-- Vue 2 e Quasar v1 Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quasar@1.22.10/dist/quasar.umd.min.js"></script>
 
-    <script src="js/script.js"></script>
+    <script>
+        new Vue({
+            el: '#q-app',
+            data: function () {
+                return {
+                    leftDrawerOpen: false,
+                    tela: 'inicio'
+                }
+            }
+        })
+    </script>
 </body>
 </html>
