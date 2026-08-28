@@ -1,0 +1,218 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+ 
+body{
+    background:#f2f4f8;
+    color:#333;
+}
+ 
+/* Dashboard */
+ 
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+ 
+/* Menu */
+ 
+aside{
+    width:230px;
+    background:#1f2937;
+    color:white;
+    padding:30px 20px;
+}
+ 
+aside h2{
+    margin-bottom:30px;
+}
+ 
+aside nav{
+    display:flex;
+    flex-direction:column;
+}
+ 
+aside nav a{
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+ 
+aside nav a:hover{
+    background:#374151;
+}
+ 
+/* Conteúdo */
+ 
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+ 
+/* Card inicial */
+ 
+.inicio-card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+ 
+.texto-inicio h1{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+ 
+.texto-inicio h2{
+    margin-bottom:20px;
+}
+ 
+.texto-inicio p{
+    line-height:1.6;
+    margin-bottom:20px;
+}
+ 
+.texto-inicio ul{
+    margin-bottom:20px;
+}
+ 
+.texto-inicio li{
+    list-style:none;
+    background:#e5e7eb;
+    margin-bottom:8px;
+    padding:8px;
+    border-radius:6px;
+}
+ 
+.texto-inicio a{
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:bold;
+}
+ 
+.imagem-centro{
+    display:block;
+    margin:30px auto 0;
+    width:320px;
+    max-width:100%;
+}
+ 
+/* Tela tarefas */
+ 
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+ 
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    margin-bottom:10px;
+    transition:.3s;
+}
+ 
+button:hover{
+    background:#0d39b3;
+}
+ 
+ul{
+    list-style:none;
+}
+ 
+#listaTarefas li{
+    background:#e5e7eb;
+    padding:12px;
+    border-radius:8px;
+    margin-top:10px;
+    cursor:pointer;
+}
+ 
+#contador{
+    margin-top:20px;
+    font-weight:bold;
+}
+ 
+/* Configuração */
+ 
+select{
+    padding:10px;
+    border-radius:8px;
+    margin-top:15px;
+}
+ 
+/* Rodapé */
+ 
+footer{
+    background:white;
+    text-align:center;
+    padding:15px;
+}
+ 
+/* Troca de telas */
+ 
+.tela{
+    display:none;
+}
+ 
+.ativa{
+    display:block;
+}
+ 
+/* Tema escuro */
+ 
+body.escuro{
+    background:#111827;
+    color:white;
+}
+ 
+body.escuro .inicio-card{
+    background:#1f2937;
+}
+ 
+body.escuro .texto-inicio h2,
+body.escuro .texto-inicio p{
+    color:white;
+}
+ 
+body.escuro .texto-inicio li{
+    background:#374151;
+    color:white;
+}
+ 
+body.escuro input{
+    background:#374151;
+    color:white;
+    border:1px solid #555;
+}
+ 
+body.escuro #listaTarefas li{
+    background:#374151;
+    color:white;
+}
+ 
+body.escuro select{
+    background:#374151;
+    color:white;
+}
+ 
+body.escuro footer{
+    background:#1f2937;
+    color:white;
+}
+ 
